@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="HT monogram">
+  <title>Heather Thomason</title>
+  <circle cx="256" cy="256" r="256" fill="#0E3B33"/>
+  <!-- "HT" drawn as paths rather than text, so the mark renders identically
+       everywhere without depending on a font being available. -->
+  <g fill="#FDFAF3">
+    <rect x="122" y="181" width="34" height="150" rx="3"/>
+    <rect x="218" y="181" width="34" height="150" rx="3"/>
+    <rect x="122" y="239" width="130" height="34" rx="3"/>
+    <rect x="268" y="181" width="122" height="34" rx="3"/>
+    <rect x="313" y="181" width="34" height="150" rx="3"/>
+  </g>
+</svg>

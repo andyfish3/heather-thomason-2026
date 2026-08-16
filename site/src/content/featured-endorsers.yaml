@@ -1,0 +1,19 @@
+# Community leaders given their own card, on /endorsements and the home preview.
+# Set `home: false` to keep someone on the endorsements page only.
+- id: denny-zane
+  order: 1
+  name: Denny Zane
+  role: Former Mayor and co-founder of SMRR
+  home: true
+
+- id: zina-josephs
+  order: 2
+  name: Zina Josephs
+  role: Sunset Park advocate
+  home: true
+
+- id: michael-soloff
+  order: 3
+  name: Michael Soloff
+  role: Co-chair of SMRR and Vice President of the Santa Monica Democratic Club
+  home: true

@@ -1,0 +1,197 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DonateForm from '../components/DonateForm.astro';
+import { contact } from '../config';
+
+const impact = [
+  { amount: '$25', body: 'Covers a bundle of door hangers for one apartment building.' },
+  { amount: '$100', body: 'Puts lawn signs on a full block of Sunset Park.' },
+  { amount: '$250', body: 'Mails a slate card to hundreds of renters who moved this year.' },
+];
+
+const rules = [
+  'Contributions are from personal funds only — no corporate or PAC money accepted.',
+  'City contribution limits apply per person, per election. Give what fits comfortably.',
+  'Political contributions are not tax-deductible.',
+  'We may be required to report your name, address, occupation, and employer.',
+];
+---
+
+<BaseLayout
+  title="Donate"
+  description="Heather Thomason's campaign for the Santa Monica Rent Control Board is funded by neighbors, not landlords. Every dollar goes to reaching Santa Monica voters directly."
+>
+  <section class="hero-wrap inset">
+    <div class="band band-pine hero on-dark">
+      <div>
+        <p class="eyebrow eyebrow-dark">Chip in</p>
+        <h1 class="h1-donate">Funded by neighbors, not landlords.</h1>
+        <p class="hero-lede">
+          Every dollar goes to reaching Santa Monica voters directly — door hangers, slate cards,
+          and the postage to reach renters who move often.
+        </p>
+      </div>
+      <DonateForm />
+    </div>
+  </section>
+
+  <section class="shell impact">
+    <h2 class="visually-hidden">What your contribution pays for</h2>
+    <div class="impact-grid">
+      {
+        impact.map((i) => (
+          <article class="impact-card">
+            <p class="impact-amount">{i.amount}</p>
+            <p class="impact-body">{i.body}</p>
+          </article>
+        ))
+      }
+    </div>
+    <p class="note impact-note">Placeholder figures — swap in real costs once the budget is set.</p>
+  </section>
+
+  <section class="shell-narrow rules-section">
+    <div class="rules-card">
+      <h2 class="rules-label">Before you give</h2>
+      <ul class="bullets rules-list">
+        {rules.map((r) => <li>{r}</li>)}
+      </ul>
+      <p class="rules-note">
+        Confirm current Santa Monica contribution limits and FPPC disclaimer wording with the
+        campaign treasurer before publishing.
+      </p>
+    </div>
+    <p class="another-way">
+      Prefer to give another way, or have a question? <a
+        href={`mailto:${contact.email}`}
+        class="email-link">Email the campaign</a
+      > and we'll help.
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero-wrap {
+    padding-top: clamp(30px, 4vw, 46px);
+  }
+
+  .hero {
+    padding: clamp(34px, 5vw, 64px) clamp(24px, 4vw, 58px);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: clamp(30px, 4vw, 56px);
+    align-items: center;
+  }
+
+  .h1-donate {
+    font-weight: 700;
+    font-size: clamp(34px, 5.6vw, 58px);
+    line-height: 0.99;
+    letter-spacing: -0.045em;
+    color: var(--paper);
+    margin: 0 0 20px;
+  }
+
+  .hero-lede {
+    font-size: clamp(18px, 2vw, 21px);
+    line-height: 1.55;
+    color: var(--on-dark-body);
+    margin: 0;
+    text-wrap: pretty;
+  }
+
+  .impact {
+    padding-top: clamp(48px, 6vw, 84px);
+  }
+
+  .impact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+    gap: 20px;
+  }
+
+  .impact-card {
+    background: var(--white);
+    border-radius: 26px;
+    padding: 30px 26px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .impact-amount {
+    font-family: var(--display);
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    color: var(--poppy);
+    line-height: 1;
+    margin: 0 0 14px;
+  }
+
+  .impact-body {
+    font-size: 16.5px;
+    line-height: 1.55;
+    color: var(--body-soft);
+    margin: 0;
+    text-wrap: pretty;
+  }
+
+  .impact-note {
+    margin: 20px 0 0;
+  }
+
+  .rules-section {
+    padding-top: clamp(44px, 6vw, 72px);
+    padding-bottom: clamp(44px, 6vw, 72px);
+  }
+
+  .rules-card {
+    background: var(--sand);
+    border-radius: var(--r-card);
+    padding: 32px 30px;
+  }
+
+  .rules-label {
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--sand-label);
+    margin: 0 0 16px;
+  }
+
+  .rules-list {
+    gap: 0;
+  }
+
+  .rules-list li {
+    font-size: 16.5px;
+    color: var(--body);
+    padding: 9px 0;
+  }
+
+  .rules-list li::before {
+    margin-top: 17px;
+  }
+
+  .rules-note {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--sand-note);
+    margin: 16px 0 0;
+  }
+
+  .another-way {
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--body);
+    margin: 26px 0 0;
+  }
+
+  .email-link {
+    color: var(--poppy-text);
+    font-weight: 600;
+  }
+
+  .email-link:hover {
+    color: var(--pine);
+  }
+</style>

@@ -1,0 +1,263 @@
+---
+import { donate } from '../config';
+
+/**
+ * Donation amount picker.
+ *
+ * The campaign must not collect card details here — California requires the
+ * name, address, occupation, and employer of contributors, and a compliant
+ * processor (ActBlue / Anedot / eFundraising Connections) handles that.
+ *
+ * So this form has two modes, driven by `donate.processorUrl` in src/config.ts:
+ *   - processor set  → the chosen amount is handed off to the processor.
+ *   - processor null → the amount is captured via Netlify Forms so no interest
+ *                      is lost before the account exists, and the visitor is
+ *                      told the campaign will follow up.
+ */
+const hasProcessor = Boolean(donate.processorUrl);
+---
+
+<div
+  class="donate-card"
+  data-processor={donate.processorUrl ?? ''}
+  data-amount-param={donate.amountParam}
+>
+  <form
+    name="donation-intent"
+    method="POST"
+    action="/thanks/"
+    data-netlify="true"
+    data-netlify-honeypot="bot-field"
+    id="donate-form"
+  >
+    <input type="hidden" name="form-name" value="donation-intent" />
+    <p class="hp">
+      <label
+        >Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label
+      >
+    </p>
+
+    <fieldset class="amounts">
+      <legend class="amount-legend">Choose an amount</legend>
+      <div class="amount-grid">
+        {
+          donate.amounts.map((amount, i) => (
+            <label class="amount-tile">
+              <input type="radio" name="amount" value={amount} checked={i === 2} />
+              <span class="amount-face">
+                <span class="amount-label">{amount}</span>
+                <svg class="amount-check" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                  <path
+                    d="M3 8.5l3.2 3.2L13 5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+            </label>
+          ))
+        }
+      </div>
+    </fieldset>
+
+    <label class="field other">
+      <span>Other amount</span>
+      <input
+        class="input"
+        type="text"
+        name="other-amount"
+        inputmode="decimal"
+        placeholder="$ Any amount helps"
+      />
+    </label>
+
+    {
+      !hasProcessor && (
+        <label class="field">
+          <span>Email</span>
+          <input
+            class="input"
+            type="email"
+            name="email"
+            placeholder="you@example.com"
+            required
+            autocomplete="email"
+          />
+        </label>
+      )
+    }
+
+    <p class="error-text" data-form-status role="alert" hidden></p>
+
+    <button type="submit" class="btn btn-poppy btn-full">Continue to donate</button>
+
+    <p class="processor-note">
+      {
+        hasProcessor
+          ? 'You will finish your contribution on the campaign’s secure payment processor.'
+          : 'The campaign’s payment processor isn’t live yet. Leave your email and amount and we’ll send you the contribution link the moment it opens.'
+      }
+    </p>
+  </form>
+
+  <div class="form-success" data-form-success="donation-intent" role="status" hidden>
+    <h3>Thank you — we'll be in touch.</h3>
+    <p>
+      We'll email you the contribution link as soon as the campaign's processor is live. Nothing has
+      been charged.
+    </p>
+  </div>
+</div>
+
+<style>
+  .donate-card {
+    background: var(--paper);
+    border-radius: 26px;
+    padding: 30px 28px;
+  }
+
+  #donate-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .amounts {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .amount-legend {
+    padding: 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--poppy-text);
+  }
+
+  .amount-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+    gap: 10px;
+    width: 100%;
+  }
+
+  .amount-tile {
+    display: block;
+    cursor: pointer;
+  }
+
+  /* The radio itself is visually hidden but still focusable, so keyboard
+     users get arrow-key selection and a real focus ring. */
+  .amount-tile input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+
+  .amount-face {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-align: center;
+    font-family: var(--display);
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--pine);
+    background: var(--sand);
+    padding: 16px 6px;
+    border-radius: 16px;
+    border: 2px solid transparent;
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease,
+      border-color 0.15s ease;
+  }
+
+  .amount-tile:hover .amount-face {
+    background: var(--poppy);
+    color: var(--white);
+  }
+
+  /* Selection is marked three ways — fill, ring, and checkmark — so it never
+     depends on color alone. */
+  .amount-tile input:checked + .amount-face {
+    background: var(--poppy);
+    color: var(--white);
+    border-color: var(--pine);
+  }
+
+  .amount-tile input:focus-visible + .amount-face {
+    outline: 2px solid var(--poppy);
+    outline-offset: 2px;
+  }
+
+  .amount-check {
+    width: 15px;
+    height: 15px;
+    flex: none;
+    opacity: 0;
+  }
+
+  .amount-tile input:checked + .amount-face .amount-check {
+    opacity: 1;
+  }
+
+  .processor-note {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  .form-success h3 {
+    font-family: var(--display);
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: var(--pine);
+    margin: 0 0 12px;
+  }
+
+  .form-success p {
+    font-size: 16.5px;
+    line-height: 1.6;
+    color: var(--body-soft);
+    margin: 0;
+  }
+</style>
+
+<script>
+  import { enhanceAllForms } from '../scripts/forms';
+
+  const card = document.querySelector<HTMLElement>('.donate-card');
+  const form = document.getElementById('donate-form') as HTMLFormElement | null;
+  const processor = card?.dataset.processor;
+
+  if (form && processor) {
+    // A processor is configured: hand the chosen amount off rather than
+    // capturing it ourselves.
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const other = String(data.get('other-amount') ?? '').replace(/[^0-9.]/g, '');
+      const preset = String(data.get('amount') ?? '');
+      const amount = other || preset.replace(/[^0-9.]/g, '');
+
+      const url = new URL(processor);
+      if (amount) url.searchParams.set(card!.dataset.amountParam || 'amount', amount);
+      window.location.href = url.toString();
+    });
+  } else {
+    enhanceAllForms();
+  }
+</script>

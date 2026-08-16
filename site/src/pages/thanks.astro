@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// Where Netlify lands a native (non-JS) form submission. With JS enabled the
+// visitor sees an inline confirmation instead and never reaches this page.
+---
+
+<BaseLayout title="Thank you" description="Thank you — the campaign has your message.">
+  <section class="shell-narrow thanks">
+    <p class="eyebrow">Thank you</p>
+    <h1 class="h1-page">We've got it.</h1>
+    <p class="lede">
+      Someone from the campaign will follow up. If you signed up to volunteer, we'll be in touch
+      with shift times that work for you.
+    </p>
+    <div class="btn-row">
+      <a href="/" class="btn btn-poppy">Back to home</a>
+      <a href="/get-involved/" class="btn btn-ghost-light">More ways to help</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .thanks {
+    padding-top: clamp(56px, 8vw, 110px);
+    padding-bottom: clamp(56px, 8vw, 110px);
+  }
+
+  .h1-page {
+    margin-bottom: 20px;
+  }
+
+  .lede {
+    margin-bottom: 32px;
+    max-width: 34em;
+  }
+</style>

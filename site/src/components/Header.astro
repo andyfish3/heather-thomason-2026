@@ -1,0 +1,302 @@
+---
+import { site } from '../config';
+
+const { pathname } = Astro.url;
+
+const navItems = [
+  { label: 'Meet Heather', href: '/meet-heather/' },
+  { label: 'Priorities', href: '/priorities/' },
+  { label: 'Endorsements', href: '/endorsements/' },
+  { label: 'Get Involved', href: '/get-involved/' },
+];
+
+const isCurrent = (href: string) => pathname === href || pathname === href.slice(0, -1);
+---
+
+<header class="site-header">
+  <div class="bar">
+    <a href="/" class="lockup" aria-label={`${site.name} — home`}>
+      <span class="monogram" aria-hidden="true">HT</span>
+      <span class="wordmark">
+        <span class="wordmark-name">{site.name}</span>
+        <span class="wordmark-sub">{site.officeShort}</span>
+      </span>
+    </a>
+
+    <nav class="nav-desktop" aria-label="Primary">
+      {
+        navItems.map((item) => (
+          <a
+            href={item.href}
+            class="nav-item"
+            aria-current={isCurrent(item.href) ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+      <a href="/donate/" class="nav-donate">Donate</a>
+    </nav>
+
+    <button
+      type="button"
+      class="menu-toggle"
+      id="menu-toggle"
+      aria-label="Menu"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </button>
+  </div>
+
+  <nav class="nav-mobile" id="mobile-menu" aria-label="Primary" hidden>
+    {
+      navItems.map((item) => (
+        <a
+          href={item.href}
+          class="nav-mobile-item"
+          aria-current={isCurrent(item.href) ? 'page' : undefined}
+        >
+          {item.label}
+        </a>
+      ))
+    }
+    <a href="/donate/" class="nav-mobile-donate">Donate</a>
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(253, 250, 243, 0.88);
+    /* Prefixed first, standard last — the minifier collapses this pair into a
+       single declaration, and whichever is last wins. With the order reversed
+       it kept only -webkit-, which Chrome no longer supports, leaving the bar
+       flat-translucent and letting page text ghost through it. */
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--header-border);
+  }
+
+  /* Without backdrop blur (Firefox with the feature disabled, older Safari),
+     translucency alone would let text show through. Go opaque there. */
+  @supports not (backdrop-filter: blur(14px)) {
+    .site-header {
+      background: var(--paper);
+    }
+  }
+
+  .bar {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 14px clamp(16px, 4vw, 32px);
+    display: flex;
+    align-items: center;
+    gap: 16px 28px;
+  }
+
+  .lockup {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .lockup:hover .wordmark-name {
+    color: var(--poppy);
+  }
+
+  .monogram {
+    width: 38px;
+    height: 38px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--pine);
+    color: var(--paper);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: -0.02em;
+  }
+
+  .wordmark {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    line-height: 1.1;
+  }
+
+  .wordmark-name {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: -0.03em;
+    color: var(--pine);
+    white-space: nowrap;
+    transition: color 0.15s ease;
+  }
+
+  .wordmark-sub {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--header-subline);
+    white-space: nowrap;
+  }
+
+  /* The lockup plus five nav items needs the room — hence 1060px, not the
+     usual 860px breakpoint. */
+  .nav-desktop {
+    display: none;
+    margin-left: auto;
+    align-items: center;
+    gap: clamp(10px, 1.6vw, 22px);
+  }
+
+  .nav-item {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--nav-text);
+    padding: 8px 12px;
+    border-radius: var(--r-pill);
+    white-space: nowrap;
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease;
+  }
+
+  .nav-item:hover,
+  .nav-item[aria-current='page'] {
+    background: var(--sand);
+    color: var(--pine);
+  }
+
+  .nav-donate {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--white);
+    background: var(--poppy);
+    padding: 12px 24px;
+    border-radius: var(--r-pill);
+    white-space: nowrap;
+    transition: background-color 0.15s ease;
+  }
+
+  .nav-donate:hover {
+    background: var(--poppy-hover);
+    color: var(--white);
+  }
+
+  .menu-toggle {
+    margin-left: auto;
+    width: 48px;
+    height: 48px;
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    padding: 0 12px;
+    background: var(--sand);
+    border: none;
+    border-radius: var(--r-pill);
+    cursor: pointer;
+  }
+
+  .menu-toggle span {
+    display: block;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--pine);
+  }
+
+  .nav-mobile {
+    border-top: 1px solid var(--header-border);
+    padding: 10px clamp(16px, 4vw, 32px) 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .nav-mobile[hidden] {
+    display: none;
+  }
+
+  .nav-mobile-item {
+    font-family: var(--display);
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--pine);
+    padding: 15px 4px;
+    border-bottom: 1px solid var(--sand);
+  }
+
+  .nav-mobile-item:hover,
+  .nav-mobile-item[aria-current='page'] {
+    color: var(--poppy);
+  }
+
+  .nav-mobile-donate {
+    margin-top: 18px;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--white);
+    background: var(--poppy);
+    padding: 17px 24px;
+    border-radius: var(--r-pill);
+  }
+
+  .nav-mobile-donate:hover {
+    background: var(--poppy-hover);
+    color: var(--white);
+  }
+
+  @media (min-width: 1060px) {
+    .nav-desktop {
+      display: flex;
+    }
+    .menu-toggle,
+    .nav-mobile {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const toggle = document.getElementById('menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+
+  if (toggle && menu) {
+    const setOpen = (open: boolean) => {
+      menu.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+    };
+
+    toggle.addEventListener('click', () => {
+      setOpen(Boolean(menu.hidden));
+    });
+
+    // Escape closes the menu and returns focus to the control that opened it.
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !menu.hidden) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+
+    // Crossing back above the desktop breakpoint closes the panel, so the
+    // menu can't stay "open" behind a nav bar that no longer shows it.
+    const wide = window.matchMedia('(min-width: 1060px)');
+    wide.addEventListener('change', (event) => {
+      if (event.matches) setOpen(false);
+    });
+  }
+</script>

@@ -1,0 +1,120 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+
+const priorities = (await getCollection('priorities')).sort((a, b) =>
+  a.data.num.localeCompare(b.data.num),
+);
+---
+
+<BaseLayout
+  title="Priorities"
+  description="Heather Thomason's platform for the Santa Monica Rent Control Board: defend the rent-controlled stock, push back on Sacramento overreach, welcome locally planned housing, and keep neighborhoods livable."
+>
+  <PageHero
+    eyebrow="Priorities"
+    title="Keep rent-controlled housing intact, and keep neighborhoods livable."
+    lede="Santa Monica's rent-controlled stock is the reason working families, seniors, and long-time neighbors are still here. Protecting it is the Board's core job."
+  />
+
+  <section class="shell stack">
+    {
+      priorities.map((p) => (
+        <article class="priority">
+          <div>
+            <span class="numeral numeral-lg">{p.data.num}</span>
+            <h2 class="priority-title">{p.data.title}</h2>
+          </div>
+          <div>
+            <p class="priority-body">{p.data.body}</p>
+            <ul class="bullets">
+              {p.data.points.map((point) => (
+                <li>{point}</li>
+              ))}
+            </ul>
+          </div>
+        </article>
+      ))
+    }
+    <p class="draft-note">
+      Draft language written from Heather's flyer — send her own wording and I'll swap it in.
+    </p>
+  </section>
+
+  <section class="inset closing">
+    <div class="band band-pine closing-band on-dark">
+      <h2 class="h2-section closing-title">Agree with this agenda? Put your name behind it.</h2>
+      <div class="btn-row closing-buttons">
+        <a href="/endorsements/#add-your-name" class="btn btn-poppy">Endorse Heather</a>
+        <a href="/get-involved/" class="btn btn-ghost-dark">Volunteer</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .stack {
+    padding-top: clamp(20px, 3vw, 34px);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .priority {
+    background: var(--white);
+    border-radius: 30px;
+    padding: clamp(30px, 4vw, 48px);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: clamp(24px, 4vw, 56px);
+    box-shadow: var(--shadow-card);
+  }
+
+  .numeral-lg {
+    margin-bottom: 16px;
+  }
+
+  .priority-title {
+    font-weight: 700;
+    font-size: clamp(27px, 3.6vw, 40px);
+    line-height: 1.03;
+    letter-spacing: -0.04em;
+    color: var(--pine);
+    margin: 0;
+  }
+
+  .priority-body {
+    font-size: 18.5px;
+    line-height: 1.65;
+    color: var(--body);
+    margin: 0 0 22px;
+    text-wrap: pretty;
+  }
+
+  .draft-note {
+    font-size: 14px;
+    color: var(--muted);
+    margin: 4px 0 clamp(40px, 5vw, 66px);
+  }
+
+  .closing {
+    padding-bottom: clamp(40px, 5vw, 64px);
+  }
+
+  .closing-band {
+    padding: clamp(40px, 6vw, 76px) clamp(24px, 4vw, 48px);
+    text-align: center;
+  }
+
+  .closing-title {
+    color: var(--paper);
+    line-height: 1.05;
+    margin: 0 auto 26px;
+    max-width: 22em;
+  }
+
+  .closing-buttons {
+    justify-content: center;
+  }
+</style>

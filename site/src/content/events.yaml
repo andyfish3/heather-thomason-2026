@@ -1,0 +1,18 @@
+# PLACEHOLDER EVENTS — replace with the campaign's real schedule.
+# Past events drop off the site automatically; `on` is the sort/expiry date,
+# `date` is what readers see. Delete the placeholder note in
+# src/pages/get-involved.astro once these are real.
+- id: sunset-park-meet-greet
+  date: Sep 12
+  on: 2026-09-12
+  title: Sunset Park meet & greet — host home, 6:30pm
+
+- id: canvass-launch
+  date: Sep 20
+  on: 2026-09-20
+  title: Saturday canvass launch — coffee provided
+
+- id: renters-rights-qa
+  date: Oct 04
+  on: 2026-10-04
+  title: Renters’ rights Q&A with SMRR members

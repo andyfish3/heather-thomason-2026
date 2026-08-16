@@ -1,0 +1,164 @@
+---
+/** The "Tell us how you'd like to help" volunteer form. Posts to Netlify Forms. */
+const fields: {
+  name: string;
+  label: string;
+  placeholder: string;
+  type: 'text' | 'email' | 'tel';
+  required: boolean;
+  autocomplete: string;
+}[] = [
+  {
+    name: 'name',
+    label: 'Name',
+    placeholder: 'First and last',
+    type: 'text',
+    required: true,
+    autocomplete: 'name',
+  },
+  {
+    name: 'email',
+    label: 'Email',
+    placeholder: 'you@example.com',
+    type: 'email',
+    required: true,
+    autocomplete: 'email',
+  },
+  {
+    name: 'mobile',
+    label: 'Mobile',
+    placeholder: '(310) 555-0134',
+    type: 'tel',
+    required: false,
+    autocomplete: 'tel',
+  },
+  {
+    name: 'neighborhood',
+    label: 'Neighborhood',
+    placeholder: 'Sunset Park',
+    type: 'text',
+    required: false,
+    autocomplete: 'address-level3',
+  },
+];
+
+const helpOptions = [
+  'Walk my block',
+  'Phone or text bank',
+  'Host a house party',
+  'Lawn sign',
+  'Wherever you need me',
+];
+---
+
+<div class="form-shell">
+  <form
+    name="volunteer"
+    method="POST"
+    action="/thanks/"
+    data-netlify="true"
+    data-netlify-honeypot="bot-field"
+    class="form-card"
+  >
+    <input type="hidden" name="form-name" value="volunteer" />
+    <p class="hp">
+      <label
+        >Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label
+      >
+    </p>
+
+    {
+      fields.map((f) => (
+        <label class="field">
+          <span>{f.label}</span>
+          <input
+            class="input input-paper"
+            type={f.type}
+            name={f.name}
+            placeholder={f.placeholder}
+            required={f.required}
+            autocomplete={f.autocomplete}
+          />
+        </label>
+      ))
+    }
+
+    <fieldset class="help-group">
+      <legend class="field-label">I can help with</legend>
+      {
+        helpOptions.map((option) => (
+          <label class="check">
+            <input type="checkbox" name="help-with" value={option} />
+            <span>{option}</span>
+          </label>
+        ))
+      }
+    </fieldset>
+
+    <p class="error-text" data-form-status role="alert" hidden></p>
+
+    <button type="submit" class="btn btn-poppy btn-full">Count me in</button>
+  </form>
+
+  <div class="form-success" data-form-success="volunteer" role="status" hidden>
+    <h3>Got it — welcome to the team.</h3>
+    <p>
+      Someone from the campaign will follow up with shift times that work for you. Most shifts are
+      two hours, weekends included.
+    </p>
+  </div>
+</div>
+
+<style>
+  .form-card {
+    background: var(--white);
+    border-radius: var(--r-card);
+    padding: 32px 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .help-group {
+    border: 0;
+    margin: 4px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .help-group legend {
+    padding: 0;
+    margin-bottom: 10px;
+  }
+
+  .form-success {
+    background: var(--white);
+    border-radius: var(--r-card);
+    padding: 36px 30px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .form-success h3 {
+    font-family: var(--display);
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: var(--pine);
+    margin: 0 0 12px;
+  }
+
+  .form-success p {
+    font-size: 16.5px;
+    line-height: 1.6;
+    color: var(--body-soft);
+    margin: 0;
+  }
+</style>
+
+<script>
+  import { enhanceAllForms } from '../scripts/forms';
+  enhanceAllForms();
+</script>

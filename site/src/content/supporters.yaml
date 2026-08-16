@@ -1,0 +1,62 @@
+# Neighbors & supporters. Verbatim from Heather's flyer — titles are for
+# identification only. `order` controls the sequence on the page; to add
+# someone, copy the last block, give it a new id, and set its order.
+- id: jon-katz
+  order: 1
+  name: Jon Katz
+  role: President, Santa Monica Democratic Club
+
+- id: michael-tarbet
+  order: 2
+  name: Michael Tarbet
+  role: Co-founder of SMRR
+
+- id: leslie-lambert
+  order: 3
+  name: Leslie Lambert
+  role: Planning Commissioner; first elected Rent Control Board member
+
+- id: joe-pertel
+  order: 4
+  name: Joe Pertel
+  role: Sunset Park resident
+
+- id: barry-rosenbaum
+  order: 5
+  name: Barry Rosenbaum
+  role: Former SM City Attorney
+
+- id: john-reynolds
+  order: 6
+  name: John Reynolds
+  role: Sunset Park resident
+
+- id: bruce-leddy
+  order: 7
+  name: Bruce Leddy
+  role: Former Chair, SM Human Services Commission
+
+- id: diane-reynolds
+  order: 8
+  name: Diane Reynolds
+  role: Chair, SM Airport Commission
+
+- id: elizabeth-van-denburgh
+  order: 9
+  name: Elizabeth Van Denburgh
+  role: Wilmont resident
+
+- id: john-cyrus-smith
+  order: 10
+  name: John Cyrus Smith
+  role: Wilmont resident
+
+- id: clare-thomas
+  order: 11
+  name: Clare Thomas
+  role: Sunset Park resident
+
+- id: gavin-scott
+  order: 12
+  name: Gavin Scott
+  role: Sunset Park resident

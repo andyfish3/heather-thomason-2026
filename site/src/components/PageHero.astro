@@ -1,0 +1,26 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  lede?: string;
+}
+
+const { eyebrow, title, lede } = Astro.props;
+---
+
+<section class="page-hero shell-narrow">
+  <p class="eyebrow">{eyebrow}</p>
+  <h1 class="h1-page">{title}</h1>
+  {lede && <p class="lede">{lede}</p>}
+</section>
+
+<style>
+  .page-hero {
+    padding-top: clamp(40px, 6vw, 78px);
+    padding-bottom: clamp(30px, 4vw, 46px);
+  }
+
+  .h1-page {
+    margin-bottom: 20px;
+  }
+</style>

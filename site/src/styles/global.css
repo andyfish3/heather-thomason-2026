@@ -1,0 +1,629 @@
+/* ==========================================================================
+   Heather Thomason for Santa Monica Rent Control Board
+   Design tokens — v2 visual language (pine / poppy / sand on warm paper)
+
+   Contrast rule, carried over from the design handoff and load-bearing:
+   --poppy is a FILL color, never small text on a light background.
+   Small accent text uses --poppy-text on paper/white, --sand-label on sand,
+   and --poppy-on-dark on pine/ink. Do not "brighten" these back to --poppy.
+   ========================================================================== */
+
+:root {
+  /* Greens */
+  --pine: #0e3b33;
+  --ink: #16241f;
+
+  /* Poppy — fills */
+  --poppy: #ff5a33;
+  --poppy-hover: #e8461f;
+  --poppy-pressed: #c4360f;
+  /* Poppy — text */
+  --poppy-text: #b33a18; /* small accent text on paper/white */
+  --poppy-on-dark: #ff8b6e; /* accent text on pine/ink */
+
+  /* Warm neutrals */
+  --blush: #ffd9ce;
+  --sand: #f0e6d6;
+  --sand-border: #e2d6c1;
+  --sand-label: #7a5a3c;
+  --sand-note: #6b5c48;
+  --paper: #fdfaf3;
+  --white: #ffffff;
+
+  /* Lines */
+  --card-border: #efeadf;
+  --header-border: #ebe3d4;
+  --input-border: #e7e0d2;
+  --outline-light: #cfd8cf;
+  --outline-on-dark: rgba(253, 250, 243, 0.4);
+
+  /* Text */
+  --body: #3b4a43;
+  --body-soft: #4c5a52;
+  --muted: #5a6960;
+  --muted-aside: #7a8781;
+  --nav-text: #384740;
+  --header-subline: #6f7a6e;
+
+  /* Text on dark */
+  --on-dark-body: #b7ccc3;
+  --on-dark-muted: #8aa39a;
+  --footer-body: #a9b6af;
+  --footer-muted: #7c8a83;
+  --footer-pill-text: #c3cfc8;
+  --footer-pill-bg: rgba(253, 250, 243, 0.08);
+
+  /* Type */
+  --display: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', sans-serif;
+  --sans: 'Instrument Sans', Helvetica, Arial, sans-serif;
+
+  /* Geometry */
+  --max-w: 1240px;
+  --max-w-narrow: 900px;
+  --page-pad: clamp(18px, 4vw, 32px);
+  --card-gutter: clamp(14px, 3vw, 26px);
+  --r-band: 34px;
+  --r-card: 28px;
+  --r-card-sm: 24px;
+  --r-input: 14px;
+  --r-pill: 999px;
+  --shadow-card: 0 1px 3px rgba(14, 59, 51, 0.06);
+}
+
+/* --------------------------------------------------------------------------
+   Reset & base
+   -------------------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Guard against horizontal scroll. This belongs on `html` only: setting
+     overflow-x on `body` turns body into a scroll container, which silently
+     breaks `position: sticky` on the header — the header has no scrolling
+     ancestor left to stick to. html is already the viewport scroller, so the
+     guard costs nothing here. */
+  overflow-x: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--paper);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+img {
+  max-width: 100%;
+}
+
+a {
+  color: var(--pine);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--poppy);
+}
+
+::selection {
+  background: var(--blush);
+}
+
+/* The design uses `outline: none` on inputs; that is replaced here with a real
+   focus-visible ring that reads against both paper and pine. */
+:focus-visible {
+  outline: 2px solid var(--poppy);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.on-dark :focus-visible,
+.pine-card :focus-visible {
+  outline-color: var(--poppy-on-dark);
+}
+
+/* --------------------------------------------------------------------------
+   Skip link
+   -------------------------------------------------------------------------- */
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--pine);
+  color: var(--paper);
+  font-size: 15px;
+  font-weight: 600;
+  padding: 14px 22px;
+  border-radius: 0 0 var(--r-input) 0;
+}
+
+.skip-link:focus {
+  left: 0;
+  color: var(--paper);
+}
+
+/* --------------------------------------------------------------------------
+   Layout primitives
+   -------------------------------------------------------------------------- */
+
+.shell {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding-left: var(--page-pad);
+  padding-right: var(--page-pad);
+}
+
+.shell-narrow {
+  max-width: var(--max-w-narrow);
+  margin: 0 auto;
+  padding-left: var(--page-pad);
+  padding-right: var(--page-pad);
+}
+
+/* Card-inset sections float inside the viewport rather than bleeding to it. */
+.inset {
+  padding-left: var(--card-gutter);
+  padding-right: var(--card-gutter);
+}
+
+.inset > .band {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  border-radius: var(--r-band);
+}
+
+.band-pine {
+  background: var(--pine);
+  color: var(--paper);
+}
+
+.band-sand {
+  background: var(--sand);
+}
+
+/* auto-fit grids — the whole responsive strategy, no media queries */
+.grid {
+  display: grid;
+  gap: 20px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: clamp(30px, 4vw, 56px);
+}
+
+/* --------------------------------------------------------------------------
+   Type
+   -------------------------------------------------------------------------- */
+
+.eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--poppy-text);
+  margin: 0 0 18px;
+}
+
+.eyebrow-sand {
+  color: var(--sand-label);
+}
+
+.eyebrow-dark {
+  color: var(--poppy-on-dark);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-optical-sizing: auto;
+  text-wrap: balance;
+  margin: 0;
+}
+
+.h1-hero {
+  font-weight: 700;
+  font-size: clamp(40px, 7vw, 74px);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+
+.h1-page {
+  font-weight: 700;
+  font-size: clamp(34px, 6vw, 62px);
+  line-height: 0.99;
+  letter-spacing: -0.045em;
+  color: var(--pine);
+}
+
+.h2-large {
+  font-weight: 700;
+  font-size: clamp(30px, 4.4vw, 48px);
+  line-height: 1.03;
+  letter-spacing: -0.04em;
+  color: var(--pine);
+}
+
+.h2-section {
+  font-weight: 700;
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  color: var(--pine);
+}
+
+.h2-sub {
+  font-weight: 700;
+  font-size: clamp(26px, 3.4vw, 36px);
+  letter-spacing: -0.04em;
+  color: var(--pine);
+}
+
+.h3-card {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: var(--pine);
+}
+
+.lede {
+  font-size: clamp(18px, 2vw, 21px);
+  line-height: 1.55;
+  color: var(--muted);
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.prose-lg {
+  font-size: 19px;
+  line-height: 1.65;
+  color: var(--body);
+  text-wrap: pretty;
+}
+
+.note {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* --------------------------------------------------------------------------
+   Buttons & pills
+   -------------------------------------------------------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--sans);
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: var(--r-pill);
+  border: 1.5px solid transparent;
+  padding: 16px 32px;
+  cursor: pointer;
+  text-align: center;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.btn-poppy {
+  background: var(--poppy);
+  color: var(--white);
+}
+
+.btn-poppy:hover {
+  background: var(--poppy-hover);
+  color: var(--white);
+}
+
+.btn-ghost-dark {
+  border-color: var(--outline-on-dark);
+  color: var(--paper);
+  background: transparent;
+}
+
+.btn-ghost-dark:hover {
+  background: var(--paper);
+  color: var(--pine);
+  border-color: var(--paper);
+}
+
+.btn-ghost-light {
+  border-color: var(--outline-light);
+  color: var(--pine);
+  background: transparent;
+}
+
+.btn-ghost-light:hover {
+  background: var(--pine);
+  color: var(--paper);
+  border-color: var(--pine);
+}
+
+.btn-paper {
+  background: var(--paper);
+  color: var(--pine);
+  font-size: 15px;
+  padding: 14px 26px;
+}
+
+.btn-paper:hover {
+  background: var(--blush);
+  color: var(--pine);
+}
+
+.btn-pine {
+  background: var(--pine);
+  color: var(--paper);
+  font-size: 15px;
+  padding: 14px 26px;
+}
+
+.btn-pine:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.btn-white {
+  background: var(--white);
+  color: var(--poppy-pressed);
+  font-size: 15px;
+  padding: 14px 26px;
+}
+
+.btn-white:hover {
+  background: var(--pine);
+  color: var(--white);
+}
+
+/* Quiet sand/paper "read more" pills */
+.pill-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--pine);
+  background: var(--sand);
+  padding: 14px 24px;
+  border-radius: var(--r-pill);
+  transition: background-color 0.15s ease;
+}
+
+.pill-link:hover {
+  background: var(--blush);
+  color: var(--pine);
+}
+
+.pill-link-paper {
+  background: var(--paper);
+}
+
+.btn-full {
+  width: 100%;
+  padding: 17px 30px;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* --------------------------------------------------------------------------
+   Cards, chips, bullets
+   -------------------------------------------------------------------------- */
+
+.card {
+  background: var(--white);
+  border-radius: var(--r-card-sm);
+  padding: 30px 28px;
+  box-shadow: var(--shadow-card);
+}
+
+.chip {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--pine);
+  background: var(--sand);
+  padding: 6px 14px;
+  border-radius: var(--r-pill);
+}
+
+.chip-blush {
+  background: var(--blush);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--pine);
+  background: var(--blush);
+  padding: 8px 16px;
+  border-radius: var(--r-pill);
+}
+
+.numeral {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--blush);
+  color: var(--pine);
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 15px;
+  flex: none;
+}
+
+.numeral-lg {
+  width: 42px;
+  height: 42px;
+  font-size: 16px;
+}
+
+.bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.bullets li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--body-soft);
+}
+
+.bullets li::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--poppy);
+  margin-top: 9px;
+  flex: none;
+}
+
+/* --------------------------------------------------------------------------
+   Forms
+   -------------------------------------------------------------------------- */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.field > span,
+.field-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.input {
+  font-family: var(--sans);
+  font-size: 16px;
+  color: var(--ink);
+  background: var(--white);
+  border: 1px solid var(--input-border);
+  border-radius: var(--r-input);
+  padding: 14px 16px;
+  width: 100%;
+}
+
+.input-paper {
+  background: var(--paper);
+}
+
+.input:focus {
+  border-color: var(--poppy);
+}
+
+.input::placeholder {
+  color: var(--muted-aside);
+}
+
+.input[aria-invalid='true'] {
+  border-color: var(--poppy-pressed);
+}
+
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 15.5px;
+  line-height: 1.45;
+  color: var(--body-soft);
+  cursor: pointer;
+}
+
+.check input {
+  margin-top: 3px;
+  accent-color: var(--poppy);
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+/* Honeypot — a field only a bot fills in. Hidden without display:none so
+   that automated form fillers still see it. */
+.hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.error-text {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--poppy-pressed);
+}
+
+/* Utility */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}

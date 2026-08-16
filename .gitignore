@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.astro/
+
+# Netlify CLI link (contains this machine's site linkage, not shared)
+.netlify/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Editor / OS
+.DS_Store
+.idea/
+*.swp
+
+# Logs
+*-debug.log*
+
+# Original delivery archive — the unpacked copy in
+# design_handoff_campaign_site_v2/ is the one to read.
+*.zip

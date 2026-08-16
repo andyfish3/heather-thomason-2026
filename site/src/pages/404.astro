@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page not found" description="That page doesn't exist.">
+  <section class="shell-narrow notfound">
+    <p class="eyebrow">404</p>
+    <h1 class="h1-page">That page isn't here.</h1>
+    <p class="lede">It may have moved. Here's where most people are headed.</p>
+    <div class="btn-row">
+      <a href="/" class="btn btn-poppy">Home</a>
+      <a href="/priorities/" class="btn btn-ghost-light">Priorities</a>
+      <a href="/get-involved/" class="btn btn-ghost-light">Get Involved</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .notfound {
+    padding-top: clamp(56px, 8vw, 110px);
+    padding-bottom: clamp(56px, 8vw, 110px);
+  }
+
+  .h1-page {
+    margin-bottom: 20px;
+  }
+
+  .lede {
+    margin-bottom: 32px;
+  }
+</style>

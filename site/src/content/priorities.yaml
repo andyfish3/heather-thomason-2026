@@ -1,0 +1,45 @@
+# DRAFT LANGUAGE, written from Heather's flyer — pending her own wording.
+# `summary` is the short home-page version; `body` + `points` run on /priorities.
+- id: defend-stock
+  num: '01'
+  home: true
+  title: Defend our rent-controlled stock
+  summary: State housing laws increasingly threaten the units Santa Monica depends on. The Board should be the first line of defense, not a bystander.
+  body: Santa Monica's rent-controlled units are irreplaceable — once one is lost, no new construction brings it back. Heather will treat every proposal that shrinks that stock as a threat to the city's diversity, and hold the line on the protections tenants already have.
+  points:
+    - Scrutinize demolition, withdrawal, and conversion of rent-controlled units
+    - Insist on real relocation and right-to-return protections for displaced tenants
+    - Keep enforcement well-staffed so tenant rights mean something in practice
+
+- id: sacramento-overreach
+  num: '02'
+  home: true
+  title: Push back on Sacramento overreach
+  summary: Bills like SB 79 hit renters and homeowners in every neighborhood. Rent control boards should lead the effort to fight back.
+  body: The state legislature is increasingly writing local housing rules from afar. Bills like SB 79 hit renters and homeowners in every Santa Monica neighborhood, and rent control boards should be leading the effort to fight back rather than waiting to absorb the consequences.
+  points:
+    - Formal Board positions on state bills that endanger rent-controlled housing
+    - Coordinate with other rent control jurisdictions to speak with one voice
+    - Tell residents plainly, and early, what state law changes mean for their unit
+
+- id: local-housing
+  num: '03'
+  home: true
+  title: Welcome housing planned locally
+  summary: New homes that are truly affordable and planned here — so residents of rent-controlled housing can make Santa Monica home for the long run.
+  body: Heather welcomes new housing that's planned here and truly affordable. Growth that Santa Monicans shape themselves — near transit, at real affordability levels — strengthens the city; growth imposed from outside mostly rewards speculation.
+  points:
+    - Support genuinely affordable projects, not affordability on paper
+    - Protect existing tenants when new development touches their block
+    - Judge every plan by whether working families can actually live in it
+
+- id: livable-long-run
+  num: '04'
+  home: false
+  title: Keep neighborhoods livable for the long run
+  summary: Stability is the point — policies that let people raise kids here and age here.
+  body: Stability is the point. Heather will advocate for policies that let residents of rent-controlled housing make Santa Monica home for decades — raising kids here, aging here — and for their neighborhoods, and all neighborhoods, to stay livable while they do.
+  points:
+    - Predictable, well-explained rent adjustment decisions
+    - Habitability and maintenance held to the standard tenants are paying for
+    - A Board that is easy to reach, in plain language, in more than one language

@@ -1,0 +1,47 @@
+# The Astro app lives in site/; this repo also carries the design handoff as
+# reference material, so Netlify needs a base directory. `publish` is resolved
+# relative to `base`, so "dist" means "site/dist".
+[build]
+  base = "site"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Security headers.
+#
+# The script/style side of the Content-Security-Policy is NOT set here. Astro
+# emits it as a <meta> tag with a hash for every script and style it generates
+# (see `security.csp` in astro.config.mjs) — a header written by hand here would
+# have to repeat those hashes and would go stale on the next build.
+#
+# frame-ancestors is the exception: browsers ignore it in a <meta> tag, so it
+# ships as a header. A policy containing only frame-ancestors restricts only
+# framing, and does not interfere with the meta policy.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "frame-ancestors 'none'"
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), microphone=(), camera=(), interest-cohort=()"
+
+# Self-hosted fonts are content-hashed by the build, so they can be cached hard.
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Deploy previews and branch builds should never be indexed — only the
+# production domain should appear in search results.
+[[context.deploy-preview.headers]]
+  for = "/*"
+  [context.deploy-preview.headers.values]
+    X-Robots-Tag = "noindex"
+
+[[context.branch-deploy.headers]]
+  for = "/*"
+  [context.branch-deploy.headers.values]
+    X-Robots-Tag = "noindex"

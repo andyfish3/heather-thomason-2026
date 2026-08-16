@@ -1,0 +1,217 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import VolunteerForm from '../components/VolunteerForm.astro';
+
+const waysToHelp = [
+  {
+    effort: '2 minutes',
+    title: 'Add your name',
+    body: 'Public endorsements are the cheapest, fastest way to show momentum. List yourself and your neighborhood.',
+  },
+  {
+    effort: '2 minutes',
+    title: 'Take a lawn sign',
+    body: 'Sunset Park, Wilmont, Pico, Ocean Park — signs travel. We’ll drop one off and put it up.',
+  },
+  {
+    effort: '2 hours',
+    title: 'Walk your block',
+    body: 'Talk to your own neighbors with a short script and a walk list. The single highest-value shift on the campaign.',
+  },
+  {
+    effort: '2 hours',
+    title: 'Phone or text bank',
+    body: 'From your couch, with the campaign on video alongside you. No experience needed.',
+  },
+  {
+    effort: 'One evening',
+    title: 'Host a house party',
+    body: 'Invite eight neighbors, we bring the rest. Heather answers questions in your living room.',
+  },
+  {
+    effort: 'Ongoing',
+    title: 'Spread the word',
+    body: 'Share Heather on your building or neighborhood list. Renters hear best from people they know.',
+  },
+];
+
+// Past events fall off on their own, so a stale schedule never sits on the page.
+const now = new Date();
+const events = (await getCollection('events'))
+  .map((e) => e.data)
+  .filter((e) => e.on >= now)
+  .sort((a, b) => a.on.getTime() - b.on.getTime());
+---
+
+<BaseLayout
+  title="Get Involved"
+  description="Rent Control Board races are won block by block. Endorse, take a lawn sign, walk your block, phone bank, or host a house party for Heather Thomason."
+>
+  <PageHero
+    eyebrow="Get Involved"
+    title="Rent Control Board races are won block by block."
+    lede="No consultants, no mailers from Sacramento. Just neighbors talking to neighbors. Here's where you fit in."
+  />
+
+  <section class="shell ways">
+    <h2 class="visually-hidden">Ways to help</h2>
+    <div class="ways-grid">
+      {
+        waysToHelp.map((w) => (
+          <article class="way">
+            <p class="chip">{w.effort}</p>
+            <h3 class="h3-card">{w.title}</h3>
+            <p class="way-body">{w.body}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="shell sign-up" id="sign-up">
+    <div class="sign-up-grid">
+      <div>
+        <p class="eyebrow">Sign up</p>
+        <h2 class="h2-section sign-up-title">Tell us how you'd like to help</h2>
+        <p class="sign-up-body">
+          Pick as many as you like. Someone from the campaign will follow up with times that work
+          for you — most shifts are two hours, weekends included.
+        </p>
+
+        {
+          events.length > 0 && (
+            <div class="upcoming">
+              <h3 class="upcoming-label">Upcoming</h3>
+              <ul class="events">
+                {events.map((e) => (
+                  <li>
+                    <span class="event-date">{e.date}</span>
+                    <span class="event-title">{e.title}</span>
+                  </li>
+                ))}
+              </ul>
+              <p class="upcoming-note">Placeholder events — replace with a real events feed.</p>
+            </div>
+          )
+        }
+      </div>
+
+      <VolunteerForm />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .ways {
+    padding-top: clamp(20px, 3vw, 34px);
+  }
+
+  .ways-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+    gap: 20px;
+  }
+
+  .way {
+    background: var(--white);
+    border-radius: 26px;
+    padding: 30px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+    box-shadow: var(--shadow-card);
+  }
+
+  .way .chip {
+    margin: 0;
+  }
+
+  .way-body {
+    font-size: 16.5px;
+    line-height: 1.55;
+    color: var(--body-soft);
+    margin: 0;
+    text-wrap: pretty;
+  }
+
+  .sign-up {
+    padding-top: clamp(48px, 6vw, 84px);
+    padding-bottom: clamp(48px, 6vw, 84px);
+    scroll-margin-top: 90px;
+  }
+
+  .sign-up-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: clamp(30px, 4vw, 56px);
+    align-items: start;
+  }
+
+  .sign-up .eyebrow {
+    margin-bottom: 16px;
+  }
+
+  .sign-up-title {
+    font-size: clamp(28px, 4vw, 42px);
+    margin-bottom: 18px;
+  }
+
+  .sign-up-body {
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--body);
+    margin: 0 0 26px;
+    text-wrap: pretty;
+  }
+
+  .upcoming {
+    background: var(--sand);
+    border-radius: 26px;
+    padding: 26px 24px;
+  }
+
+  .upcoming-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--sand-label);
+    margin: 0 0 12px;
+    font-family: var(--sans);
+  }
+
+  .events {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .events li {
+    display: flex;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--sand-border);
+  }
+
+  .event-date {
+    font-size: 15px;
+    color: var(--poppy-text);
+    font-weight: 600;
+    min-width: 60px;
+    flex: none;
+  }
+
+  .event-title {
+    font-size: 16px;
+    line-height: 1.45;
+    color: var(--body);
+  }
+
+  .upcoming-note {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--sand-note);
+    margin: 14px 0 0;
+  }
+</style>

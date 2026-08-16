@@ -1,0 +1,260 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import headshot from '../assets/heather-headshot.png';
+
+const glance = [
+  { label: 'Neighborhood', value: 'Sunset Park' },
+  { label: 'Years renting', value: '16 — most in rent-controlled housing' },
+  { label: 'Profession', value: 'Screenwriter, Writers Guild of America' },
+  { label: 'Endorsements', value: 'SMRR · Santa Monica Democratic Club' },
+  { label: 'Election', value: 'November 3, 2026' },
+];
+---
+
+<BaseLayout
+  title="Meet Heather"
+  description="Sixteen years a renter, now a Sunset Park homeowner. Why Heather Thomason is running for the Santa Monica Rent Control Board."
+>
+  <section class="shell hero">
+    <div class="hero-grid">
+      <Image
+        src={headshot}
+        alt="Heather Thomason"
+        class="portrait"
+        widths={[400, 640, 900]}
+        sizes="(min-width: 1060px) 560px, 92vw"
+        loading="eager"
+      />
+      <div>
+        <p class="eyebrow">Meet Heather</p>
+        <h1 class="h1-page">Sixteen years a renter. Now a neighbor who won't forget it.</h1>
+        <p class="hero-sub">
+          Sunset Park mother · Screenwriter · Proud member of the Writers Guild of America
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="shell body">
+    <div class="body-grid">
+      <div>
+        <p class="lead-para">
+          Heather Thomason is a Sunset Park resident and mother who believes in rent control because
+          she's personally experienced the difference it makes. Though a homeowner now, she was a
+          renter for 16 years.
+        </p>
+        <p class="para">
+          In non-rent-controlled units, she watched her rent jump 50% in a year, then lost the place
+          she downsized to when the landlord sold it. Displaced too many times, she deliberately
+          sought out rent-controlled housing, and the stability that market rate units never gave
+          her. The rent-controlled unit she settled into is where she had her first child and built
+          a family with her husband while saving toward a home of their own.
+        </p>
+
+        <figure class="pull-quote">
+          <blockquote>
+            Rent control isn't an abstraction to me. It's the reason my family got to stay in Santa
+            Monica.
+          </blockquote>
+          <figcaption>Placeholder quote — replace with Heather's own words</figcaption>
+        </figure>
+
+        <p class="para">
+          She's running for the Rent Control Board to defend that stability against state housing
+          laws that too often threaten our rent-controlled stock. She's alarmed by how the state
+          legislature is attacking both renters and homeowners in all neighborhoods through bills
+          like SB 79, and believes rent control boards should lead the effort to fight back.
+        </p>
+        <p class="para para-last">
+          At the same time, she welcomes new housing that's planned locally and truly affordable.
+          She'll advocate for policies that help residents of rent-controlled housing make Santa
+          Monica home for the long run, and for their neighborhoods — and all neighborhoods — to
+          remain livable.
+        </p>
+
+        <div class="btn-row">
+          <a href="/endorsements/#add-your-name" class="btn btn-poppy">Endorse Heather</a>
+          <a href="/" class="btn btn-ghost-light">Back to home</a>
+        </div>
+      </div>
+
+      <aside class="glance">
+        <h2 class="eyebrow glance-heading">At a glance</h2>
+        <dl class="glance-list">
+          {
+            glance.map((g) => (
+              <div class="glance-row">
+                <dt>{g.label}</dt>
+                <dd>{g.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+
+        <div class="photo-slot">
+          <p class="photo-slot-title">Photo slot</p>
+          <p class="photo-slot-note">Drop a Sunset Park / family photo here — 4:5 portrait.</p>
+          <div class="photo-slot-fill" aria-hidden="true"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding-top: clamp(36px, 5vw, 68px);
+    padding-bottom: clamp(30px, 4vw, 48px);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: clamp(28px, 4vw, 56px);
+    align-items: center;
+  }
+
+  .portrait {
+    display: block;
+    width: 100%;
+    height: clamp(320px, 44vw, 430px);
+    object-fit: cover;
+    object-position: 50% 20%;
+    border-radius: var(--r-card);
+  }
+
+  .h1-page {
+    margin-bottom: 20px;
+  }
+
+  .hero-sub {
+    font-size: 19px;
+    line-height: 1.55;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  .body {
+    padding-bottom: clamp(56px, 7vw, 96px);
+  }
+
+  .body-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: clamp(30px, 4vw, 64px);
+    align-items: start;
+  }
+
+  .lead-para {
+    font-size: 21px;
+    line-height: 1.6;
+    color: var(--ink);
+    margin: 0 0 24px;
+    text-wrap: pretty;
+  }
+
+  .para {
+    font-size: 18.5px;
+    line-height: 1.68;
+    color: var(--body);
+    margin: 0 0 22px;
+    text-wrap: pretty;
+  }
+
+  .para-last {
+    margin-bottom: 34px;
+  }
+
+  .pull-quote {
+    background: var(--sand);
+    border-radius: 26px;
+    padding: 32px 30px;
+    margin: 34px 0;
+  }
+
+  .pull-quote blockquote {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(22px, 2.6vw, 30px);
+    line-height: 1.18;
+    letter-spacing: -0.035em;
+    color: var(--pine);
+    margin: 0;
+    text-wrap: pretty;
+  }
+
+  .pull-quote figcaption {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--sand-label);
+    margin-top: 16px;
+  }
+
+  /* Aside */
+  .glance {
+    background: var(--white);
+    border-radius: var(--r-card);
+    padding: 32px 28px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .glance-heading {
+    margin: 0 0 20px;
+  }
+
+  .glance-list {
+    margin: 0;
+  }
+
+  .glance-row {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--card-border);
+  }
+
+  .glance-row dt {
+    font-size: 13px;
+    color: var(--muted-aside);
+    font-weight: 500;
+    margin-bottom: 5px;
+  }
+
+  .glance-row dd {
+    font-family: var(--display);
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--pine);
+    line-height: 1.25;
+    margin: 0;
+  }
+
+  .photo-slot {
+    margin-top: 24px;
+    background: var(--paper);
+    border-radius: 20px;
+    padding: 20px;
+  }
+
+  .photo-slot-title {
+    font-family: var(--display);
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--pine);
+    margin: 0 0 6px;
+  }
+
+  .photo-slot-note {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted-aside);
+    margin: 0;
+  }
+
+  .photo-slot-fill {
+    margin-top: 14px;
+    height: 150px;
+    border-radius: var(--r-input);
+    background: repeating-linear-gradient(135deg, #f0e6d6 0 8px, #f7f1e6 8px 16px);
+  }
+</style>

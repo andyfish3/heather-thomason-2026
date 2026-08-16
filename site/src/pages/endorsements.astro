@@ -1,0 +1,173 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import EndorserCard from '../components/EndorserCard.astro';
+import SupporterList from '../components/SupporterList.astro';
+import EndorseForm from '../components/EndorseForm.astro';
+
+// getCollection() sorts by id, so every ordered list is re-sorted by `order`.
+const byOrder = <T extends { order: number }>(a: T, b: T) => a.order - b.order;
+
+const orgs = (await getCollection('organizations')).map((o) => o.data).sort(byOrder);
+const featured = (await getCollection('featured')).map((f) => f.data).sort(byOrder);
+const supporters = (await getCollection('supporters')).map((s) => s.data).sort(byOrder);
+---
+
+<BaseLayout
+  title="Endorsements"
+  description="Former mayors, SMRR co-founders, past Rent Control Board members, and neighbors across Sunset Park and Wilmont are supporting Heather Thomason."
+>
+  <PageHero
+    eyebrow="Endorsements"
+    title="The people who built rent control in Santa Monica are with Heather."
+    lede="Former mayors, SMRR co-founders, past Rent Control Board members, and neighbors across Sunset Park and Wilmont."
+  />
+
+  <section class="shell orgs-section">
+    <h2 class="visually-hidden">Organizational endorsements</h2>
+    <div class="orgs">
+      {
+        orgs.map((o) => (
+          <article class="org on-dark">
+            <p class="chip chip-blush">Organization</p>
+            <h3 class="org-name">{o.name}</h3>
+            <p class="org-note">{o.note}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="shell leaders">
+    <h2 class="h2-sub section-heading">Community leaders</h2>
+    <div class="leaders-grid">
+      {featured.map((f) => <EndorserCard name={f.name} role={f.role} />)}
+    </div>
+  </section>
+
+  <section class="shell neighbors">
+    <h2 class="h2-sub section-heading">Neighbors &amp; supporters</h2>
+    <SupporterList supporters={supporters} variant="full" />
+    <p class="disclaimer">
+      Titles listed for identification purposes only; endorsements are personal and do not imply
+      organizational support unless noted.
+    </p>
+  </section>
+
+  <section class="inset add-name-section" id="add-your-name">
+    <div class="band band-sand add-name">
+      <div>
+        <p class="eyebrow">Add your name</p>
+        <h2 class="h2-section">Endorse Heather</h2>
+        <p class="add-name-body">
+          Public supporters are how a grassroots campaign earns trust. Add your name and we'll list
+          you here — with your neighborhood, and a title if you'd like one.
+        </p>
+      </div>
+      <EndorseForm />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .orgs-section {
+    padding-top: clamp(20px, 3vw, 34px);
+  }
+
+  .orgs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+  }
+
+  .org {
+    background: var(--pine);
+    border-radius: var(--r-card);
+    padding: 36px 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .org .chip {
+    margin: 0;
+  }
+
+  .org-name {
+    font-family: var(--display);
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    color: var(--paper);
+    margin: 0;
+  }
+
+  .org-note {
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--on-dark-body);
+    margin: 0;
+  }
+
+  .leaders {
+    padding-top: clamp(44px, 6vw, 72px);
+  }
+
+  .section-heading {
+    margin-bottom: 28px;
+  }
+
+  .leaders-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+    gap: 20px;
+  }
+
+  .neighbors {
+    padding-top: clamp(44px, 6vw, 72px);
+    padding-bottom: clamp(44px, 6vw, 72px);
+  }
+
+  .neighbors .section-heading {
+    margin-bottom: 24px;
+  }
+
+  .disclaimer {
+    font-size: 14px;
+    color: var(--muted);
+    margin: 22px 0 0;
+  }
+
+  .add-name-section {
+    padding-bottom: clamp(40px, 5vw, 64px);
+    scroll-margin-top: 90px;
+  }
+
+  .add-name {
+    padding: clamp(34px, 5vw, 64px) clamp(24px, 4vw, 56px);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: clamp(30px, 4vw, 56px);
+    align-items: start;
+  }
+
+  .add-name .eyebrow {
+    margin-bottom: 16px;
+  }
+
+  .add-name .h2-section {
+    line-height: 1.03;
+    margin-bottom: 18px;
+  }
+
+  .add-name-body {
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--body);
+    margin: 0;
+    text-wrap: pretty;
+  }
+</style>
