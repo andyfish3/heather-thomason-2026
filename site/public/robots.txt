@@ -1,0 +1,16 @@
+# The site is not ready to be indexed yet: the footer still carries a
+# placeholder FPPC committee ID, and California requires that disclaimer on
+# campaign material. Search engines should not surface the site in that state.
+#
+# AT LAUNCH — once legal.fppcId is set in src/config.ts — replace the two lines
+# below with:
+#
+#   User-agent: *
+#   Allow: /
+#
+# and leave the Sitemap line as it is.
+
+User-agent: *
+Disallow: /
+
+Sitemap: https://heather-thomason-2026.netlify.app/sitemap-index.xml
